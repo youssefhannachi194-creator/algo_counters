@@ -1,0 +1,43 @@
+ALGORITHM sentence_counters:
+VAR
+    str:STRING;
+    i;INTEGER :=0;
+    counter_char : INTEGER :=0;
+    counter_words : INTEGER :=1;
+    vowels:INTEGER :=0;
+    vowels : ARRAY_OF CHAR := ["a" , "e" , "i" , "u" , "o"]
+
+
+REPEAT
+ Write("enter a character")
+ Read(str[i])
+ i :=i+1;
+UNTIL 
+    (str[i+1] = "." )
+    //count characters
+    FOR (var i :=0; i< str.length; i++) DO
+    IF (str [i] != "." OR str [i] != " ") THEN
+    counter_char := counter_char + 1
+    END_IF
+    END_FOR
+    Write ("number of character:" + counter_char)
+END
+ // count words "hello world how are you"
+FOR (var i :=0; i< str.length; i++) DO
+    IF (str [i] == " ") THEN
+    counter_words := counter_words + 1
+    END_IF
+    END_FOR
+    Write ("number of words:" + counter_words)
+
+    // count words
+
+    FOR(var i :=0; i< str.length; i++)  DO
+    IF (str [i].toLowerCase() in vowels) THEN
+    counter_vowels := counter_vowels +1
+    END_IF
+    END_FOR
+    Write("number of vowels:" + vowels)
+    END
+
+    
